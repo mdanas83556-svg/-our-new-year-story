@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09070b">
+<title>A Journey of Us | Anas & Shifa</title>
+<style>
+:root{--gold:#e8c77b;--cream:#fff4df;--muted:#d9cbb6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#09070b;color:var(--cream);font-family:Georgia,"Times New Roman",serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 20%,#5b351b55,transparent 55%),radial-gradient(ellipse at 80% 90%,#4c153055,transparent 50%);z-index:-1}
+section{min-height:100svh;padding:72px 20px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative}
+.wrap{width:min(760px,100%);margin:auto}
+.kicker{font:600 11px/1.4 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+h1,h2{font-weight:400;line-height:1.12;margin:18px 0;color:#fff4df}
+h1{font-size:clamp(42px,10vw,82px)}
+h2{font-size:clamp(32px,7vw,56px)}
+p{font-size:clamp(17px,4vw,21px);line-height:1.8;color:var(--muted)}
+.gold{color:var(--gold)}
+button{border:1px solid var(--gold);background:linear-gradient(135deg,#d9b66d,#8f642c);color:#160f08;padding:15px 25px;border-radius:999px;font-weight:bold;letter-spacing:.04em;font-size:15px;cursor:pointer;margin-top:22px}
+button.secondary{background:transparent;color:var(--gold)}
+.hero{background:linear-gradient(#08060999,#080609bb),url("images/photo1.jpg") center/cover no-repeat}
+.hero .panel{padding:36px 22px;border:1px solid #e8c77b66;background:#08060988;backdrop-filter:blur(5px);border-radius:24px}
+.note{font:12px Arial,sans-serif;color:#c7b99f;margin-top:14px}
+.photo{width:min(100%,520px);max-height:62svh;object-fit:cover;border:8px solid #fff8e8;border-bottom-width:30px;box-shadow:0 20px 70px #0009;border-radius:3px;transform:rotate(-1deg);margin:24px auto}
+.promise{border:1px solid #e8c77b55;border-radius:22px;padding:24px;margin:14px 0;background:#ffffff08}
+footer{padding:35px 20px;text-align:center;color:#b9a98d;font:12px Arial,sans-serif}
+#musicHint{font:12px Arial,sans-serif;color:#cbb98e;margin-top:12px}
+@media(prefers-reduced-motion:no-preference){.fade{animation:rise 1.2s ease both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<section class="hero" id="home">
+ <div class="wrap panel fade">
+  <div class="kicker">A little surprise, made with love</div>
+  <h1>For my <span class="gold">Shifa</span></h1>
+  <p>Some stories begin with a hello. Ours began on a metro ride… and became my favourite journey.</p>
+  <button onclick="startStory()">Open your surprise ♡</button>
+  <div id="musicHint">Tap to begin the story and start the music.</div>
+ </div>
+</section>
+
+<section id="beginning">
+ <div class="wrap fade">
+  <div class="kicker">Chapter 01 · Our beginning</div>
+  <h2>It started with a <span class="gold">metro ride</span>.</h2>
+  <p>Among so many people, two paths crossed. We didn't know then how much that little beginning would come to mean.</p>
+  <p>And somehow, an ordinary journey became the beginning of <em>us</em>.</p>
+  <button class="secondary" onclick="go('memories')">Our memories ↓</button>
+ </div>
+</section>
+
+<section id="memories">
+ <div class="wrap fade">
+  <div class="kicker">Chapter 02 · Little moments, forever memories</div>
+  <h2>My favourite moments are the ones with <span class="gold">you</span>.</h2>
+  <img class="photo" src="images/photo1.jpg" alt="A memory of us" onerror="this.style.display='none'">
+  <p>Every picture holds a moment. Every moment reminds me how lucky I am that our paths met.</p>
+  <img class="photo" src="images/photo2.jpg" alt="Another memory of us" onerror="this.style.display='none'">
+  <p>More than perfect days, I want all the real days with you.</p>
+  <img class="photo" src="images/photo3.jpg" alt="Another memory of us" onerror="this.style.display='none'">
+  <button class="secondary" onclick="go('letter')">A letter for you ↓</button>
+ </div>
+</section>
+
+<section id="letter">
+ <div class="wrap fade">
+  <div class="kicker">Chapter 03 · From my heart</div>
+  <h2>Dear <span class="gold">Shifa</span>,</h2>
+  <p>I don't know how many New Years life will bring us, or what roads we'll have to walk. But I know what I wish for: to keep choosing you, listening to you, understanding you, and holding your hand through every season.</p>
+  <p>I don't promise that every day will be perfect. I promise that your feelings will matter to me, that I'll keep learning how to love you better, and that I won't stop making an effort for us.</p>
+  <p>Thank you for becoming such a beautiful part of my story.</p>
+  <button class="secondary" onclick="go('promises')">Our promises ↓</button>
+ </div>
+</section>
+
+<section id="promises">
+ <div class="wrap fade">
+  <div class="kicker">Chapter 04 · A little promise</div>
+  <h2>Not just for a year. <span class="gold">For the journey.</span></h2>
+  <div class="promise"><p>I'll walk beside you, not ahead of you or behind you.</p></div>
+  <div class="promise"><p>I'll make space for your dreams, your laughter, and even your difficult days.</p></div>
+  <div class="promise"><p>And when life gets busy, I'll still find little ways to remind you that you are loved.</p></div>
+  <button class="secondary" onclick="go('newyear')">One last thing… ↓</button>
+ </div>
+</section>
+
+<section id="newyear">
+ <div class="wrap fade">
+  <div class="kicker">A new chapter begins</div>
+  <h1>Happy New Year <span class="gold">2027</span></h1>
+  <p>Shifa, here's to more memories, more growth, more silly laughs, and a lifetime of choosing each other—one day at a time.</p>
+  <h2 class="gold">I love you. ♡</h2>
+  <p>— Anas</p>
+  <button onclick="go('home')">Read our story again ↺</button>
+ </div>
+</section>
+<footer>Made with love · Anas & Shifa</footer>
+
+<audio id="song" src="music/song.mp3" preload="none" loop></audio>
+<script>
+function startStory(){
+ const audio=document.getElementById('song');
+ audio.play().then(()=>{document.getElementById('musicHint').textContent='Music is playing ♡';})
+ .catch(()=>{document.getElementById('musicHint').textContent='Your browser blocked autoplay. Add your song and tap again to play.';});
+ go('beginning');
+}
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+</script>
+</body>
+</html>
